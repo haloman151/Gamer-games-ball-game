@@ -15,7 +15,7 @@ var nextSpawnTime
 var finalTime
 
 
-// 
+// Gøre spillet klar til brug. 
 function setupGame1() {
   var c = createCanvas(windowWidth, windowHeight)
   select('#page2').child(c)

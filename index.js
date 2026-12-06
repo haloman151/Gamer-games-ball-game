@@ -89,7 +89,7 @@ function draw() {
 }
 
 
-// Single action keys ONLY. Vi har nu fuckede det op flere gange. Bruge det kun til en funktion der  skal have keys som skal clickes en gang!!!!!!
+// Single action keys ONLY. Vi har nu fuckede det op flere gange. Bruge det kun til en funktion som skal have keys som skal clickes en gang!!!!!!
 function keyPressed() {
   if (game1Running) keyPressedGame1()
 }
