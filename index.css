@@ -2,14 +2,170 @@
 @import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
 
 
+:root{
+    --titleTop: 3vh;
+    --titleLeft: 3vw;
+    --btnTop: 18vh;
+    --btnLeft: 3vw;
+}
+
+html, body{ 
+    background: black; 
+}
+
+.page {
+    width: 100vw;
+    height: 100vh;
+    background-color: aliceblue;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    position: fixed;
+    left: -100vw;
+}
 
 
+#page0, #page1{ 
+    background: transparent; 
+}
+
+.show{
+    left: 0; 
+}
+
+.layer{
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 4s;
+    pointer-events: none;
+}
+
+#splashLayer{
+    background-image: url("./assets/Splashbg.jpg"); 
+    z-index: -2; 
+}
+#snowLayer{ 
+    background-image: url("./assets/snow1.gif");     
+    z-index: -1; 
+}
+
+.layer.visible{ 
+    opacity: 1; 
+}
+
+#startBtn{
+    width: 500px;
+    height: 600px;
+    position: relative;
+    margin: 0;
+    background-image:url("./assets/ChristmasSticknobg.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1vw;
+    transition:0.5s ease-in-out ;
+    filter: drop-shadow(4px 4px 20px red);
+    font-family: "Mountains of Christmas", serif;
+    color: white;
+    font-size: 1vw;
+    font-weight: 600;
+    text-shadow: 0 0 6px black;
+    padding-top: 10px;
+}
 
 
+#startBtn:hover{
+    transform:scale(1.8);
+}
 
 
+#startBtn.hidden{ 
+    display: none; 
+}
 
-body,
+.menuTitle{
+    position: absolute;
+    top: var(--titleTop);
+    left: var(--titleLeft);
+    margin: 0;
+    font-size: 8.5vw;
+    color: white;
+    text-shadow: 0 0 6px green, 0 0 6px red;
+    z-index: 3;
+    font-family: "Mountains of Christmas", serif;
+}
+
+.menuBtns button{
+    width: 32vw;
+    height: 16vw;
+    margin: 0;
+    margin-bottom: -1.5vw;
+    background-image: url("./assets/Candy.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding-bottom: 13px;          
+    color: white;
+    font-size: 1vw;
+    font-weight: 600;
+    text-shadow: 0 0 6px black;
+    transition: 0.3s ease-in-out;
+    filter: drop-shadow(2px 2px 8px red);
+    font-family: "Mountains of Christmas", serif;
+}
+
+.menuBtns button:hover{
+    transform: scale(1.2);
+}
+
+.menuBtns{
+    position: absolute;
+    top: var(--btnTop);
+    left: var(--btnLeft);
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    z-index: 3;
+    }
+
+/*kun side 0*/
+#page0 .menuTitle,
+#page0 .menuBtns {
+    opacity: 0;
+    pointer-events: none;
+    
+}
+#page0.menuIntro .menuTitle{ 
+    animation: titleFly 4s ease-in-out forwards; 
+}
+
+#page0.menuIntro .menuBtns{ 
+    animation: btnsFly  4s ease-in-out forwards; 
+}
+
+@keyframes titleFly {
+    0%   { opacity: 0; top: 40%; left: 50%; transform: translate(-50%, -50%); }
+    30%  { opacity: 1; top: 40%; left: 50%; transform: translate(-50%, -50%); }
+    55%  { opacity: 1; top: 40%; left: 50%; transform: translate(-50%, -50%); }
+    100% { opacity: 1; top: var(--titleTop); left: var(--titleLeft); transform: translate(0, 0); }
+}
+@keyframes btnsFly {
+    0%   { opacity: 0; top: 62%; left: 50%; transform: translate(-50%, -50%); }
+    30%  { opacity: 1; top: 62%; left: 50%; transform: translate(-50%, -50%); }
+    55%  { opacity: 1; top: 62%; left: 50%; transform: translate(-50%, -50%); }
+    100% { opacity: 1; top: var(--btnTop); left: var(--btnLeft); transform: translate(0, 0); }
+}
+
+
 * {
     font-family: "open sans";
     margin: 0;
@@ -18,36 +174,3 @@ body,
 
 }
 
-.page {
-    width: 100vw;
-    height: 100vh;
-    background-color: aliceblue;
-    overflow: hidden;
-    /* grid layout */
-    display: grid;
-    place-items: center;
-    position: fixed;
-    left: -100vw;
-}
-
-
-#page0.no-bg {
-    background:black;
-    background-image:url("./assets/testImg2.jpg"); 
-}
-
-#page1{
-    background-image: url("./assets/testMainMenuImg.png");
-    place-items: center;
-    border-radius: 1rem;
-    
-}
-
-.show{
-    left:0;
-}
-
-
-
-
-/*hello world*/
