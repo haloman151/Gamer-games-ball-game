@@ -1,6 +1,4 @@
 // ===== GAME 1: Santa vs Drones =====
-// This file has NO setup(), draw() or keyPressed() - p5 only allows one of each,
-// and they live in index.js. index.js calls the functions below instead.
 
 var gravity
 var friction
@@ -17,7 +15,7 @@ var nextSpawnTime
 var finalTime
 
 
-// Called once from setup() in index.js
+// 
 function setupGame1() {
   var c = createCanvas(windowWidth, windowHeight)
   select('#page2').child(c)
