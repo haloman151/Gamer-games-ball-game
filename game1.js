@@ -30,12 +30,12 @@ function startGame1() {
   shiftPage('#page2')
 
   //julemanden 
-  b = new MovingBall(windowWidth / 2, 0, 100, "orange", 5,)
+  b = new MovingBall(windowWidth / 2, 0, 100, "orange", 5,) // den sidste sifer er hvor hurtigt den flyver. 
   b.img = santa1
   //fandt en fix i documentation med bounds. Forbliver inden for skærmen  
   b.bounds = [true, true, true, true]   
-
-  f = new FloatingBall(100, 100, 70, "lightblue", 0, 4)
+  //fuck ass drones loader nu.
+  f = new FloatingBall(100, 100, 70, "lightblue", 0, 4) // den sidste sifer er hvor hurtigt den flyver. 
   f.img = Dronepic     
   floatingBalls = [f]
 
@@ -91,9 +91,9 @@ function moveSanta() {
 
   
   if (keyIsDown(87)) {
-    b.forward()                 // W = forward
+    b.forward()                 // W 
   } else if (keyIsDown(83)) {
-    b.back()                    // S = back
+    b.back()                    // S 
   } else {
     b.velocity.set(0, 0)        
   }
