@@ -84,8 +84,8 @@ function setup(){
 // klader draw hvis game1,2 eller 3 skal kører. 
 function draw() {
   if (game1Running) drawGame1()
-  // later: if (game2Running) drawGame2()
-  // later: if (game3Running) drawGame3()
+  // pladeser(game2Running) drawGame2()
+  // pladeser(game3Running) drawGame3()
 }
 
 
