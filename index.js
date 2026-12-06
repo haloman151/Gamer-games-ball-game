@@ -21,14 +21,18 @@ function preload() {
   snow1 = loadImage("./assets/snow1.gif")
   CandyStart = loadImage("./assets/christmassticknobg.png")
   Candy = loadImage("./assets/Candy.png")
+  background1 = loadImage("./assets/Game1DRONEWAR.jpg")
+  santa1 = loadImage("./assets/santa.png")
 }
 
 
 function setup(){
+  setupGame1()   
+
   introMusic.loop = true
   introMusic.volume = 0.20
  
-select('#startBtn').mousePressed(() => {
+  select('#startBtn').mousePressed(() => {
   introMusic.play()
 
   select('#startBtn').addClass('hidden')
@@ -43,29 +47,50 @@ select('#startBtn').mousePressed(() => {
   }, 6500)
 
   setTimeout(() => { shiftPage('#page1') }, 11600)      // 4) skift når animationen (4s) er færdig
-})
+  })
 
 
   select('#mainBnt1').mousePressed(()=>{
-    shiftPage('#page2')
+    // startGame bliver kaldt fra game1.js 
+    startGame1()   
     game1startexplosion.play()
     introMusic.stop()
   })
 
   select('#mainBnt2').mousePressed(()=>{
+    // startGame bliver kaldt fra game2.js 
     shiftPage('#page3')
     hohoho.play()
     introMusic.stop()
   })
 
   select('#mainBnt3').mousePressed(()=>{
+    // startGame bliver kaldt fra game3.js 
     shiftPage('#page4')
     game3startangry.play()
     introMusic.stop()
+
+    
+  })
+  select('#backBnt').mousePressed(()=>{
+    // startGame bliver kaldt fra game3.js 
+    shiftPage('#page1')
+    introMusic.play()
   })
 
-  select('#mainBnt1').mousePressed(()=>shiftPage('#page2'))
-  select('#mainBnt2').mousePressed(()=>shiftPage('#page3'))
-  select('#mainBnt3').mousePressed(()=>shiftPage('#page4')) 
+
+}
+
+// klader draw hvis game1,2 eller 3 skal kører. 
+function draw() {
+  if (game1Running) drawGame1()
+  // later: if (game2Running) drawGame2()
+  // later: if (game3Running) drawGame3()
+}
+
+
+// Single action keys ONLY. Vi har nu fuckede det op flere gange. Bruge det kun til en funktion der  skal have keys som skal clickes en gang!!!!!!
+function keyPressed() {
+  if (game1Running) keyPressedGame1()
 }
 
