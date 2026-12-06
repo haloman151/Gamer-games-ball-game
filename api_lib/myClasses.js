@@ -203,6 +203,26 @@ class MovingBall extends Ball{
     line(this.position.x, this.position.y, this.position.x + tip.x, this.position.y + tip.y)
   }
 }
+class FloatingBall extends Ball {
+    constructor(x, y, r, col, jump, speed) {
+        //super betyder at vi voertager disse argumenter fra "super" klasesn (Ball)
+        super(x, y, r, col, jump)
+        //vi over skriver velocity vektroen med en lokal der flytter sig på x aksen
+        this.velocity = createVector(speed, 0)
+    }
+    update() {
+        this.position.add(this.velocity)
+    }
+
+    constrain() {
+        //sørg for at floatingball bouncer på siderne
+        this.position.x = constrain(this.position.x, this.diam / 2, windowWidth - this.diam / 2)
+        if (this.position.x <= this.diam / 2 || this.position.x >= windowWidth - this.diam / 2) {
+            this.velocity.mult(-1)
+        }
+    }
+
+}
 
 class ShootingBall extends MovingBall{
   constructor(x, y, r, img, speed, bulletSpeed, col, bounds){
