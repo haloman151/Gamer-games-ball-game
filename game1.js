@@ -25,17 +25,17 @@ function setupGame1() {
 }
 
 
-// Called when the button #mainBnt1 is clicked
+// bliver kaldt når #mainBnt1 bliver trykket. 
 function startGame1() {
   shiftPage('#page2')
 
   //julemanden 
-  b = new MovingBall(windowWidth / 2, 0, 100, "orange", 5,) // den sidste sifer er hvor hurtigt den flyver. 
+  b = new MovingBall(windowWidth / 2, 0, 100, "orange", 5,) // den sidste ciffer er hvor hurtigt den flyver. 
   b.img = santa1
   //fandt en fix i documentation med bounds. Forbliver inden for skærmen  
   b.bounds = [true, true, true, true]   
   //fuck ass drones loader nu.
-  f = new FloatingBall(100, 100, 70, "lightblue", 0, 4) // den sidste sifer er hvor hurtigt den flyver. 
+  f = new FloatingBall(100, 100, 70, "lightblue", 0, 4) // den sidste ciffer er hvor hurtigt den flyver. 
   f.img = Dronepic     
   floatingBalls = [f]
 
@@ -49,6 +49,7 @@ function startGame1() {
 
 // D
 function drawGame1() {
+  imageMode(CORNER)  // fixede det lorte problem med at 2 canvase blev tegnet. Skulle søge rundt på nettet. 
   background(background1)
   moveSanta()
   b.update()
@@ -69,10 +70,10 @@ function drawGame1() {
     select('#counter').html(floor((millis() - startTime) / 1000))
     // der her er en timer der spawner en floatingball hvert 10 sekund(det var også såen at fandt ud af "random" fuktionen)
     if (millis() >= nextSpawnTime) {
-      var nb = new FloatingBall(100, random(100, height - 100), 70, "lightblue", 0, 4)
+      var nb = new FloatingBall(100, random(100, height - 100), 70, "lightblue", 0, 12)
       nb.img = Dronepic
       floatingBalls.push(nb)
-      nextSpawnTime += 10000
+      nextSpawnTime += 500
     }
   }
 
